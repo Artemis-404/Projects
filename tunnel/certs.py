@@ -80,7 +80,10 @@ def generate(paths: CertPaths, force: bool = False) -> list[Path]:
     common = "/O=Meta Core Solution/OU=UQAB Lab"
     with tempfile.TemporaryDirectory() as tmp:
         tmpdir = Path(tmp)
-        ca_key = paths.ca.with_suffix(".key")
+        # Keep the signing key ephemeral. Only the CA certificate is needed at
+        # runtime; persisting the CA key would let a distributed bundle mint
+        # trusted client or bridge certificates.
+        ca_key = tmpdir / "ca.key"
         _run(
             [
                 openssl, "req", "-x509", "-newkey", "rsa:3072", "-sha256", "-nodes",

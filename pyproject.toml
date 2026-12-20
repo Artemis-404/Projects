@@ -1,7 +1,7 @@
 [project]
 name = "uqab"
 version = "1.0.0"
-description = "UQAB - persona-shaped Tor pluggable transport and browser"
+description = "Persona-shaped Tor pluggable transport and browser for traffic-analysis research"
 requires-python = ">=3.11"
 
 # The engine itself is standard-library only. These are for development and for
