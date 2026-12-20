@@ -182,6 +182,7 @@ def test_certificate_material_is_complete(cert_dir: Path) -> None:
         server_key=cert_dir / "server.key",
     )
     assert paths.all_present()
+    assert not (cert_dir / "ca.key").exists()
     assert check(paths) == []
 
 
